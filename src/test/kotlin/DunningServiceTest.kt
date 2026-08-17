@@ -1,0 +1,2 @@
+import kotlin.test.*
+class DunningServiceTest { @Test fun paymentIsIdempotent(){val s=DunningService();s.create("i1");assertEquals("PAID",s.pay("i1","p1"));assertEquals("IDEMPOTENT",s.pay("i1","p1"))};@Test fun failuresOpenDunning(){val s=DunningService();s.create("i2");repeat(3){s.fail("i2")};assertEquals("DUNNING",s.invoices["i2"]!!.status);assertTrue("i2" in s.cases);assertEquals(4,s.retryDelay(2))};@Test fun paymentClosesCase(){val s=DunningService();s.create("i3");repeat(3){s.fail("i3")};s.pay("i3","p3");assertTrue("i3" !in s.cases)} }
